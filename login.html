@@ -2,10 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Login Owner — LangzzxCode</title>
 <meta name="description" content="Masuk sebagai owner LangzzxCode untuk menerbitkan snippet baru.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4acb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -17,13 +17,13 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="LangzzxCode — Beranda">
-      <span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span>
+      <img class="brand-logo" src="assets/logo.svg" alt="Logo LangzzxCode" width="42" height="42">
       <span>Langzzx<b>Code</b></span>
     </a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Navigasi utama">
         <a data-nav="beranda" href="index.html">Beranda</a>
-        <a data-nav="koleksi" href="index.html#koleksi">Koleksi</a>
+        <a data-nav="snippets" href="snippets.html">Snippet</a>
         <a data-nav="tentang" href="tentang.html">Tentang</a>
       </nav>
       <div class="auth-area desktop-auth"></div>
@@ -38,7 +38,7 @@
   </div>
   <div class="mobile-panel" id="mobilePanel">
     <a class="mp-link" data-nav="beranda" href="index.html">Beranda</a>
-    <a class="mp-link" data-nav="koleksi" href="index.html#koleksi">Koleksi</a>
+    <a class="mp-link" data-nav="snippets" href="snippets.html">Snippet</a>
     <a class="mp-link" data-nav="tentang" href="tentang.html">Tentang</a>
     <div class="mp-sep"></div>
     <div class="auth-area"></div>
@@ -76,7 +76,7 @@
         <span>Website statis ini tidak punya server login sungguhan — sandimu dicocokkan di perangkatmu (hash SHA-256) dan hanya membuka halaman <b>Publish/Kelola</b> untukmu. Jangan bagikan sandi ini ke siapa pun.</span>
       </div>
     </div>
-    <p class="center muted mt" style="font-size:14px">Baru mengintip? <a class="link-arrow" href="index.html#koleksi">Lihat semua kode →</a></p>
+    <p class="center muted mt" style="font-size:14px">Baru mengintip? <a class="link-arrow" href="snippets.html">Lihat semua kode →</a></p>
   </div>
 </main>
 
@@ -85,14 +85,14 @@
     <div class="footer-inner">
       <div style="max-width:360px">
         <a class="brand" href="index.html" style="font-size:28px">
-          <span class="brand-mark" style="width:32px;height:32px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/></svg></span>
+          <img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="34" style="width:34px;height:34px">
           <span>Langzzx<b>Code</b></span>
         </a>
         <p class="muted" style="font-size:14px;line-height:1.65;margin-top:12px">Buku catatan snippet: scraper, plugin bot, dan fungsi pilihan. Baca, salin, unduh — sesuka hatimu.</p>
       </div>
       <nav class="footer-nav" aria-label="Navigasi footer">
         <a href="index.html">Beranda</a>
-        <a href="index.html#koleksi">Koleksi</a>
+        <a href="snippets.html">Snippet</a>
         <a href="tentang.html">Tentang</a>
         <a href="login.html">Login Owner</a>
         <a href="publish.html">Publish</a>

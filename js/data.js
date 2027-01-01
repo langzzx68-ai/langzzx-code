@@ -12,27 +12,42 @@
    ============================================================ */
 window.SEED_SNIPPETS = [
   {
-    id: "akinator-js",
-    title: "akinator.js",
-    filename: "akinator.js",
-    desc: "Membuat sesi permainan Akinator dan membaca pertanyaan dari state permainan. Contoh scraper game berbasis ESM.",
-    lang: "js", langLabel: "JavaScript", category: "Scraper",
-    tags: ["akinator", "esm", "game", "scraper"],
-    date: "2026-12-20",
-    code: `import { createSession } from './akinator.js';
+    id: "langzzxcode-js",
+    title: "LangzzxCode.js",
+    filename: "LangzzxCode.js",
+    desc: "Snippet pembuka LangzzxCode: modul perkenalan buku catatan ini — profil owner, konfigurasi situs, dan helper kecil untuk menyapa pengunjung.",
+    lang: "js", langLabel: "JavaScript", category: "Fungsi",
+    tags: ["langzzxcode", "pembuka", "esm", "profil"],
+    date: "2027-01-01",
+    code: `/**
+ * LangzzxCode.js
+ * Snippet pertama di buku catatan LangzzxCode.
+ * Scraper, plugin bot, dan fungsi pilihan —
+ * ditulis owner, dibaca siapa saja.
+ */
 
-const game = await createSession({
-  lang: 'id',
-  subject: 'characters'
-});
+export const owner = {
+  username: 'langzzx-code',
+  role: 'Owner',
+  terverifikasi: true
+};
 
-const { question } = game.getState();
-console.log('Pertanyaan:', question.text);
+export const config = {
+  bahasaUtama: 'JavaScript',
+  stack: ['Node.js', 'ESM', 'Python'],
+  gratisDisalin: true
+};
 
-// Jawab pertanyaan dengan index pilihan
-await game.answer(0);
-const next = game.getState();
-console.log('Lanjut:', next.question.text);`
+export function sapa(nama = 'Pengunjung') {
+  return 'Halo, ' + nama + '! Selamat membaca kode.';
+}
+
+export function hitungBaris(kode) {
+  return String(kode).split('\\n').length;
+}
+
+console.log(sapa());
+console.log('Ditulis oleh:', owner.username);`
   },
   {
     id: "fetch-retry-js",

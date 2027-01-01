@@ -88,7 +88,7 @@
     var page = location.pathname.split('/').pop() || 'index.html';
     var key = 'beranda';
     if (page === 'tentang.html') key = 'tentang';
-    else if (page === 'snippet.html') key = 'koleksi';
+    else if (page === 'snippet.html' || page === 'snippets.html') key = 'snippets';
     else if (page === 'publish.html') key = 'publish';
     else if (page === 'kelola.html') key = 'kelola';
     document.querySelectorAll('[data-nav]').forEach(function (a) {

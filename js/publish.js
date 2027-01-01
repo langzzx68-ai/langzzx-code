@@ -20,8 +20,23 @@
   var lastSaved = null;
 
   var LANGS = {
-    js: 'JavaScript', py: 'Python', html: 'HTML', css: 'CSS', bash: 'Bash', json: 'JSON', text: 'Lainnya'
+    js: 'JavaScript', ts: 'TypeScript', py: 'Python', html: 'HTML', css: 'CSS',
+    bash: 'Bash', json: 'JSON', php: 'PHP', go: 'Go', sql: 'SQL', text: 'Lainnya'
   };
+  var langHint = document.getElementById('langDetectHint');
+  var langManuallySet = false;
+
+  /* Bahasa dipilih otomatis dari nama file / isi kode, sampai owner memilih manual */
+  function applyAutoLang(force) {
+    var d = LZ.detectLang(fields.title.value, fields.code.value);
+    if (!langManuallySet || force) fields.lang.value = d.lang;
+    if (langHint) {
+      langHint.innerHTML = langManuallySet && !force
+        ? 'Bahasa kamu pilih sendiri (<b>' + LZ.esc(LANGS[fields.lang.value] || fields.lang.value) + '</b>). Klik tombol di samping bila ingin deteksi otomatis lagi.'
+        : 'Terdeteksi otomatis: <b>' + LZ.esc(d.label) + '</b> (' + LZ.esc(d.reason) + '). Bebas diubah manual di daftar bahasa.';
+    }
+    return d;
+  }
 
   var editId = new URLSearchParams(location.search).get('edit');
   if (editId) {
@@ -36,6 +51,7 @@
       heading.innerHTML = 'Edit <span class="highlight">kode</span>';
       submitBtn.textContent = 'Simpan Perubahan';
       document.title = 'Edit ' + editing.filename + ' — LangzzxCode';
+      langManuallySet = true; /* hormati bahasa tersimpan; owner bisa klik Deteksi Otomatis */
     } else editing = null;
   }
 
@@ -50,12 +66,25 @@
       '<p class="snip-desc">' + LZ.esc(fields.desc.value || 'Deskripsimu akan tampil di sini…') + '</p>' +
       LZ.renderCode(fields.code.value || '// Kode kamu akan muncul di sini', 9) +
       '<div class="snip-foot"><span class="lang-badge">' + LZ.langIcon(fields.lang.value, LANGS[fields.lang.value] || fields.lang.value) + '</span>' +
-      '<span class="cat-chip">' + LZ.esc(fields.category.value) + '</span></div>';
+      '<span class="cat-chip">' + LZ.esc(fields.category.value) + '</span>' + LZ.ownerBadge() + '</div>';
   }
   Object.keys(fields).forEach(function (k) {
-    fields[k].addEventListener('input', renderPreview);
-    fields[k].addEventListener('change', renderPreview);
+    function onField() {
+      if (k === 'lang') langManuallySet = true; /* pilihan manual menang atas deteksi */
+      else applyAutoLang(false);
+      renderPreview();
+    }
+    fields[k].addEventListener('input', onField);
+    fields[k].addEventListener('change', onField);
   });
+  var autoBtn = document.getElementById('autoLangBtn');
+  if (autoBtn) autoBtn.addEventListener('click', function () {
+    langManuallySet = false;
+    var d = applyAutoLang(true);
+    renderPreview();
+    LZToast('Bahasa terdeteksi: ' + d.label);
+  });
+  applyAutoLang(false);
   renderPreview();
 
   form.addEventListener('submit', function (e) {
@@ -99,7 +128,8 @@
   });
   document.getElementById('resetBtn').addEventListener('click', function () {
     if (!confirm('Kosongkan semua isian form?')) return;
-    form.reset(); editing = null; lastSaved = null;
+    form.reset(); editing = null; lastSaved = null; langManuallySet = false;
+    applyAutoLang(true);
     success.classList.remove('show');
     heading.innerHTML = 'Tulis <span class="highlight">kode</span> baru';
     submitBtn.textContent = 'Publish Kode';

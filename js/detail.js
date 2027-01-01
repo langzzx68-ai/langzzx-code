@@ -8,7 +8,7 @@
     document.title = 'Kode tidak ditemukan — LangzzxCode';
     wrap.innerHTML = '<div class="empty-state"><p class="big">Kode ini tidak ditemukan</p>' +
       '<p class="muted">Mungkin tautannya sudah berubah atau snippet-nya sudah dihapus owner.</p>' +
-      '<a class="btn btn-primary mt" href="index.html#koleksi">Lihat semua kode</a></div>';
+      '<a class="btn btn-primary mt" href="snippets.html">Lihat semua kode</a></div>';
     return;
   }
 
@@ -30,12 +30,13 @@
 
   wrap.innerHTML =
     '<nav class="breadcrumb"><a href="index.html">Beranda</a><span class="sep">/</span>' +
-    '<a href="index.html#koleksi">' + LZ.esc(s.category) + '</a><span class="sep">/</span><span>' + LZ.esc(s.filename) + '</span></nav>' +
+    '<a href="snippets.html">' + LZ.esc(s.category) + '</a><span class="sep">/</span><span>' + LZ.esc(s.filename) + '</span></nav>' +
     '<span class="hero-kicker">' + LZ.esc(s.category) + (s.custom ? ' · baru dari owner' : '') + '</span>' +
     '<h1 class="detail-title"><span class="highlight">' + LZ.esc(s.filename || s.title) + '</span></h1>' +
     '<p class="detail-desc">' + LZ.esc(s.desc) + '</p>' +
     '<div class="chips">' +
       '<span class="chip">' + LZ.langIcon(s.lang, s.langLabel) + '</span>' +
+      '<span class="chip">' + LZ.ownerBadge() + '</span>' +
       '<span class="chip">' + lineCount + ' baris</span>' +
       '<span class="chip">Diperbarui ' + LZ.formatDate(s.date) + '</span>' +
       (s.tags || []).map(function (t) { return '<span class="chip tag-chip">#' + LZ.esc(t) + '</span>'; }).join('') +

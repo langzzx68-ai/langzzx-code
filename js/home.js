@@ -28,6 +28,7 @@
       '<span class="lang-badge">' + LZ.langIcon(s.lang, s.langLabel) + '</span>' +
       '<span class="cat-chip">' + LZ.esc(s.category) + '</span>' +
       '<span class="meta-mini">' + LZ.formatDate(s.date) + '</span>' +
+      LZ.ownerBadge() +
       '<a class="link-arrow" href="snippet.html?id=' + encodeURIComponent(s.id) + '">Buka kode ' + arrowSvg + '</a>' +
       (s.custom ? '<span class="src-badge src-custom">Baru · owner</span>' : '') +
       '</div></article>';
@@ -36,7 +37,7 @@
   function renderFeatured(list) {
     if (!featuredEl) return;
     var s = null;
-    for (var i = 0; i < list.length; i++) if (list[i].id === 'akinator-js') s = list[i];
+    for (var i = 0; i < list.length; i++) if (list[i].id === 'langzzxcode-js') s = list[i];
     if (!s) s = list[0];
     if (!s) { featuredEl.innerHTML = ''; return; }
     featuredEl.innerHTML =
@@ -47,6 +48,7 @@
       LZ.renderCode(s.code, 10) +
       '<div class="snip-foot"><span class="lang-badge">' + LZ.langIcon(s.lang, s.langLabel) + '</span>' +
       '<span class="cat-chip">' + LZ.esc(s.category) + '</span>' +
+      LZ.ownerBadge() +
       '<a class="link-arrow" href="snippet.html?id=' + encodeURIComponent(s.id) + '">Buka kode ' + arrowSvg + '</a></div></article>';
   }
 
